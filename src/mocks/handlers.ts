@@ -25,10 +25,13 @@ export const handlers = [
     await delay()
     const body = await request.json() as { username: string; password: string }
     if (body.username && body.password && body.password.length >= 6) {
+      // 根据用户名查找用户，返回其角色
+      const user = users.find(u => u.name === body.username)
+      const role = user?.role || '普通用户'
       return HttpResponse.json({
         code: 0,
         msg: 'success',
-        data: { token: `token-${Date.now()}` },
+        data: { token: `token-${Date.now()}`, role },
       })
     }
     return HttpResponse.json({ code: 401, msg: '账号或密码错误' }, { status: 401 })

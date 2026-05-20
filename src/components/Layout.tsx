@@ -12,8 +12,9 @@ import {
   LogoutOutlined
 } from '@ant-design/icons'
 import type { MenuProps } from 'antd'
-import { useSelector } from 'react-redux'
+import { useSelector, useDispatch } from 'react-redux'
 import type { RootState } from '@/store'
+import { logout } from '@/store/slices/authSlice'
 
 const { Header, Sider, Content } = Layout
 
@@ -29,6 +30,7 @@ export default function LayoutComponent() {
   const [collapsed, setCollapsed] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
+  const dispatch = useDispatch()
 
   // 从 Redux 获取权限数据，动态生成菜单和面包屑
   const permissions = useSelector((state: RootState) => state.permissions.permissions)
@@ -83,8 +85,7 @@ export default function LayoutComponent() {
       icon: <LogoutOutlined />,
       label: '退出登录',
       onClick: () => {
-        localStorage.removeItem('token')
-        localStorage.removeItem('username')
+        dispatch(logout())
         message.success('退出成功！')
         navigate('/login')
       },

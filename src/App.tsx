@@ -6,31 +6,23 @@ import UserManagement from '@/pages/UserManagement'
 import MenuPermission from '@/pages/MenuPermission'
 import Profile from '@/pages/Profile'
 import Settings from '@/pages/Settings'
+import Forbidden from '@/pages/Forbidden'
 import PrivateRoute from './components/PrivateRoute'
 
-// 路由配置 - 仅配置页面路由结构，不做路由守卫、权限逻辑
 function App() {
   return (
     <Routes>
-      
-      {/* 登录页 */}
       <Route path="/login" element={<Login />} />
+      <Route path="/forbidden" element={<Forbidden />} />
 
       <Route element={<PrivateRoute />}>
-      
-      {/* 后台布局路由 */}
-      <Route path="/" element={<Layout />}>
-        {/* 首页数据看板 */}
-        <Route index element={<Dashboard />} />
-        {/* 用户管理页 */}
-        <Route path="users" element={<UserManagement />} />
-        {/* 菜单/权限管理页 */}
-        <Route path="permission" element={<MenuPermission />} />
-        {/* 个人中心页 */}
-        <Route path="profile" element={<Profile />} />
-        {/* 系统设置页 */}
-        <Route path="settings" element={<Settings />} />
-      </Route>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="users" element={<UserManagement />} />
+          <Route path="permission" element={<MenuPermission />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
+        </Route>
       </Route>
     </Routes>
   )

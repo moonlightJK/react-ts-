@@ -12,6 +12,7 @@ export interface LoginResponse {
     msg: string
     data?: {
         token: string
+        role: string
     }
 }
 

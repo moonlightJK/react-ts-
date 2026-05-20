@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react'
 import { Form, Input, Button, Card, Typography, message } from 'antd'
 import { useNavigate } from 'react-router-dom'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
+import { useDispatch } from 'react-redux'
 import { getLoginAPI } from '@/API/aois'
+import { setAuth } from '@/store/slices/authSlice'
 
 const { Title } = Typography
 
@@ -10,6 +12,7 @@ const Login = () => {
   const [loading, setLoading] = useState(false)
   const [form] = Form.useForm()
   const navigate = useNavigate()
+  const dispatch = useDispatch()
 
   useEffect(() => {
     const token = localStorage.getItem('token')
@@ -21,10 +24,11 @@ const Login = () => {
     try {
       const res = await getLoginAPI(values)
       const token = res?.data?.token
+      const role = res?.data?.role
 
       if (token) {
-        message.success('登录成功')
-        localStorage.setItem('token', token)
+        message.success(`登录成功，当前角色：${role}`)
+        dispatch(setAuth({ token, role: role || '普通用户' }))
         localStorage.setItem('username', values.username)
         setTimeout(() => navigate('/'), 300)
       } else {
