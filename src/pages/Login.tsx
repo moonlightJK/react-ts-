@@ -55,7 +55,7 @@ const Login = () => {
           <Form.Item
             name="username"
             label="用户名"
-            rules={[{ required: true }, { min: 3 }]}
+            rules={[{ required: true }, { min: 2, message: '至少输入2个字符' }]}
           >
             <Input prefix={<UserOutlined />} placeholder="请输入用户名" />
           </Form.Item>
