@@ -9,11 +9,11 @@ import {
   deletePermission,
   togglePermissionStatus
 } from '@/store/slices/permissionSlice'
-import type { PermissionItem } from '@/store/slices/permissionSlice'
+import type { MenuPermissionItem } from '@/types'
 
 export default function MenuPermission() {
   const [isModalVisible, setIsModalVisible] = useState(false)
-  const [editingItem, setEditingItem] = useState<PermissionItem | null>(null)
+  const [editingItem, setEditingItem] = useState<MenuPermissionItem | null>(null)
   const [form] = Form.useForm()
   const dispatch = useDispatch<AppDispatch>()
   
@@ -47,7 +47,7 @@ export default function MenuPermission() {
       title: '状态',
       dataIndex: 'status',
       key: 'status',
-      render: (status: string, record: PermissionItem) => (
+      render: (status: string, record: MenuPermissionItem) => (
         <Switch
           checked={status === 'active'}
           onChange={() => handleStatusChange(record.id)}
@@ -58,7 +58,7 @@ export default function MenuPermission() {
     {
       title: '操作',
       key: 'action',
-      render: (_: unknown, record: PermissionItem) => (
+      render: (_: unknown, record: MenuPermissionItem) => (
         <Space size="middle">
           <Button
             type="link"
@@ -81,7 +81,7 @@ export default function MenuPermission() {
   ]
 
   // 打开新增/编辑弹窗
-  const showModal = (item?: PermissionItem) => {
+  const showModal = (item?: MenuPermissionItem) => {
     setEditingItem(item || null)
     if (item) {
       form.setFieldsValue(item)
@@ -129,12 +129,12 @@ export default function MenuPermission() {
   }
 
   // 编辑菜单
-  const handleEdit = (item: PermissionItem) => {
+  const handleEdit = (item: MenuPermissionItem) => {
     showModal(item)
   }
 
   // 删除菜单
-  const handleDelete = (item: PermissionItem) => {
+  const handleDelete = (item: MenuPermissionItem) => {
     Modal.confirm({
       title: '确认删除',
       content: `确定要删除菜单"${item.name}"吗？`,

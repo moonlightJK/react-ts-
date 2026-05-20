@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const resquestInstance = axios.create({
-    baseURL: 'http://127.0.0.1:4523/m1/8220517-7980727-default',
+    baseURL: '/api',
     timeout: 5000
 })
 
