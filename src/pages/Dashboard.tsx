@@ -1,4 +1,4 @@
-import { Card, Row, Col, Statistic, Table, Progress } from 'antd'
+import { Card, Row, Col, Statistic, Table } from 'antd'
 import {
   UserOutlined,
   ShoppingCartOutlined,
@@ -8,6 +8,7 @@ import {
   ArrowDownOutlined
 } from '@ant-design/icons'
 import type { StatCardData } from '@/types'
+import ReactECharts from 'echarts-for-react'
 
 // 首页数据看板 - 纯UI展示，静态假数据
 export default function Dashboard() {
@@ -165,63 +166,69 @@ export default function Dashboard() {
         ))}
       </Row>
 
-      {/* 图表和数据区域 */}
+      {/* 图表区域 */}
       <Row gutter={[16, 16]}>
-        {/* 简易图表容器 - 左侧 */}
+        {/* 周数据趋势 — ECharts 柱状图 */}
         <Col xs={24} lg={12}>
-          <Card title="数据趋势" className="shadow-sm border-0" extra={
-            <div className="flex gap-2">
-              <span className="inline-block w-3 h-3 bg-blue-500 rounded-full"></span>
-              <span className="text-sm text-gray-600">本周</span>
-              <span className="inline-block w-3 h-3 bg-green-500 rounded-full ml-4"></span>
-              <span className="text-sm text-gray-600">上周</span>
-            </div>
-          }>
-            {/* 图表占位容器 - 后续可替换为真实图表 */}
-            <div className="h-64 flex items-end justify-around gap-2 bg-gray-50 rounded-lg p-4">
-              {[65, 45, 75, 55, 85, 70, 90].map((height, i) => (
-                <div key={i} className="flex flex-col items-center gap-2 flex-1">
-                  <div className="w-full bg-blue-200 rounded-t-lg transition-all hover:bg-blue-300" style={{ height: `${height}%` }}></div>
-                  <span className="text-xs text-gray-500">周{i + 1}</span>
-                </div>
-              ))}
-            </div>
+          <Card title="数据趋势" className="shadow-sm border-0">
+            <ReactECharts
+              style={{ height: 280 }}
+              option={{
+                tooltip: { trigger: 'axis' },
+                legend: { data: ['本周', '上周'], bottom: 0 },
+                grid: { left: 16, right: 16, top: 8, bottom: 40 },
+                xAxis: {
+                  type: 'category',
+                  data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'],
+                },
+                yAxis: { type: 'value', min: 0, max: 100 },
+                series: [
+                  {
+                    name: '本周',
+                    type: 'bar',
+                    data: [65, 45, 75, 55, 85, 70, 90],
+                    itemStyle: { color: '#1890ff', borderRadius: [4, 4, 0, 0] },
+                    barWidth: 16,
+                  },
+                  {
+                    name: '上周',
+                    type: 'bar',
+                    data: [55, 60, 50, 65, 70, 55, 80],
+                    itemStyle: { color: '#52c41a', borderRadius: [4, 4, 0, 0] },
+                    barWidth: 16,
+                  },
+                ],
+              }}
+            />
           </Card>
         </Col>
 
-        {/* 进度统计 - 右侧 */}
+        {/* 任务完成情况 — ECharts 环形图 */}
         <Col xs={24} lg={12}>
           <Card title="任务进度" className="shadow-sm border-0">
-            <div className="space-y-6">
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-gray-700 font-medium">用户增长</span>
-                  <span className="text-gray-500">75%</span>
-                </div>
-                <Progress percent={75} status="active" strokeColor="#1890ff" />
-              </div>
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-gray-700 font-medium">订单完成</span>
-                  <span className="text-gray-500">85%</span>
-                </div>
-                <Progress percent={85} status="active" strokeColor="#52c41a" />
-              </div>
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-gray-700 font-medium">系统优化</span>
-                  <span className="text-gray-500">60%</span>
-                </div>
-                <Progress percent={60} status="active" strokeColor="#faad14" />
-              </div>
-              <div>
-                <div className="flex justify-between mb-2">
-                  <span className="text-gray-700 font-medium">功能开发</span>
-                  <span className="text-gray-500">90%</span>
-                </div>
-                <Progress percent={90} status="active" strokeColor="#722ed1" />
-              </div>
-            </div>
+            <ReactECharts
+              style={{ height: 280 }}
+              option={{
+                tooltip: { trigger: 'item', formatter: '{b}: {c}%' },
+                legend: { orient: 'vertical', right: 0, top: 'center' },
+                series: [
+                  {
+                    type: 'pie',
+                    radius: ['55%', '80%'],
+                    center: ['40%', '50%'],
+                    avoidLabelOverlap: false,
+                    label: { show: false },
+                    emphasis: { scale: false },
+                    data: [
+                      { value: 75, name: '用户增长', itemStyle: { color: '#1890ff' } },
+                      { value: 85, name: '订单完成', itemStyle: { color: '#52c41a' } },
+                      { value: 60, name: '系统优化', itemStyle: { color: '#faad14' } },
+                      { value: 90, name: '功能开发', itemStyle: { color: '#722ed1' } },
+                    ],
+                  },
+                ],
+              }}
+            />
           </Card>
         </Col>
       </Row>
