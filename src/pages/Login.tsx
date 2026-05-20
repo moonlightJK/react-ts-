@@ -74,6 +74,16 @@ const Login = () => {
             </Button>
           </Form.Item>
         </Form>
+
+        <div className="mt-4 p-3 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+          <p className="text-xs text-gray-500 mb-2 font-medium">测试账号（MSW Mock）</p>
+          <div className="space-y-1 text-xs text-gray-400">
+            <p>管理员：<span className="text-gray-600 font-mono">张三</span></p>
+            <p>普通用户：<span className="text-gray-600 font-mono">李四</span></p>
+            <p>VIP用户：<span className="text-gray-600 font-mono">王五</span></p>
+            <p className="text-gray-400 mt-1">密码任意 6 位以上即可</p>
+          </div>
+        </div>
       </Card>
     </div>
   )
