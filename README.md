@@ -1,6 +1,6 @@
-# Lightweight Admin
+# 电商后台管理系统
 
-轻量化后台管理系统，React 18 + TypeScript + Ant Design + ECharts。
+电商后台管理系统，基于 React 18 + TypeScript + Ant Design + ECharts 构建。
 
 ## 技术栈
 
